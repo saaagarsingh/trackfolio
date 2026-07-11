@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "TrackFolio Capture",
+  "version": "0.1.0",
+  "description": "Save jobs to TrackFolio from the page you are viewing.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "*://*.linkedin.com/*",
+    "*://*.naukri.com/*",
+    "*://*.indeed.com/*",
+    "*://*/*"
+  ],
+  "action": {
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
